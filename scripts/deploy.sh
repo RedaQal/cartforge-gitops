@@ -13,7 +13,7 @@ helm upgrade --install cartforge charts/cartforge \
   -n "$NAMESPACE" -f "$VALUES" --wait --timeout 5m
 
 echo "Smoke tests in ${NAMESPACE}..."
-kubectl -n "$NAMESPACE" exec deploy/cartforge-frontend -- wget -qO- http://localhost:3000/api/health
+kubectl -n "$NAMESPACE" exec deploy/cartforge-frontend -- wget -qO- http://127.0.0.1:3000/api/health
 echo
 kubectl -n "$NAMESPACE" exec deploy/cartforge-frontend -- wget -qO- http://cartforge-catalog:8080/actuator/health
 echo
