@@ -1,8 +1,8 @@
 catalog:
   image:
-    tag: "54d0f80"
+    tag: "376952c"
 frontend:
   image:
-    tag: "54d0f80"
+    tag: "376952c"
 ingress:
   host: dev.shop.local
