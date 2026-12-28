@@ -1,8 +1,8 @@
 catalog:
   image:
-    tag: "unset"
+    tag: "376952c"
 frontend:
   image:
-    tag: "unset"
+    tag: "376952c"
 ingress:
   host: shop.local
