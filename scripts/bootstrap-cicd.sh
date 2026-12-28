@@ -77,8 +77,8 @@ EOF
 chmod 600 "$OUT"
 echo "kubeconfig written to $OUT (treat it as a secret, never commit it)"
 
-# Let the Jenkins container reach the cluster network (redo if Jenkins is recreated)
-docker network connect "$PROFILE" "$JENKINS_CONTAINER" 2>/dev/null || true
+# Jenkins reaches the cluster through the external "$PROFILE" network declared in
+# cartforge-app/ci/docker-compose.yml. Compose reattaches it whenever Jenkins is recreated.
 
 echo "Testing from inside Jenkins..."
 docker exec "$JENKINS_CONTAINER" kubectl -n shop-dev get pods

@@ -17,7 +17,8 @@ minikube start -p "$PROFILE" \
 minikube addons enable ingress -p "$PROFILE"
 minikube addons enable metrics-server -p "$PROFILE"
 
-# Attach the registry container to the cluster's Docker network under the name "registry"
+# Fallback: Compose normally attaches the registry to this network as "registry".
+# Harmless when it is already connected (or when the container does not exist yet).
 docker network connect --alias registry "$PROFILE" "$REGISTRY_CONTAINER" 2>/dev/null || true
 
 kubectl config use-context "$PROFILE"
